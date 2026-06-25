@@ -5,7 +5,7 @@ Main entry point for Jervis AI Voice Assistant (CLI Test Mode).
 import sys
 
 try:
-    from core.brain import Brain, BrainError
+    from core.assistant import JervisAssistant, AssistantError
 except ValueError as error:
     if error.__class__.__name__ == "ConfigurationError":
         print(f"Startup Configuration Error: {error}", file=sys.stderr)
@@ -16,16 +16,15 @@ except Exception as error:
     sys.exit(1)
 
 
-
 def main() -> None:
-    """Runs a simple interactive session with the Jervis Brain."""
+    """Runs a simple interactive session with the Jervis Assistant."""
     print("Welcome to Jervis AI Voice Assistant (CLI Test Mode)")
     print("Type 'exit' or 'quit' to exit.\n")
 
     try:
-        brain = Brain()
+        assistant = JervisAssistant()
     except Exception as error:
-        print(f"Error initializing Brain: {error}", file=sys.stderr)
+        print(f"Error initializing Jervis Assistant: {error}", file=sys.stderr)
         sys.exit(1)
 
     while True:
@@ -38,10 +37,10 @@ def main() -> None:
                 print("Jervis: Goodbye!")
                 break
 
-            response = brain.generate_response(user_input)
+            response = assistant.chat(user_input)
             print(f"Jervis: {response}\n")
 
-        except BrainError as error:
+        except AssistantError as error:
             print(f"Jervis Error: {error}\n", file=sys.stderr)
         except (KeyboardInterrupt, EOFError):
             print("\nJervis: Goodbye!")
