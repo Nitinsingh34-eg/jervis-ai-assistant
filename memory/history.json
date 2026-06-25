@@ -1,0 +1,22 @@
+[
+    {
+        "user": "Hi, I am Nitin.",
+        "assistant": "Hi Nitin! Nice to meet you. How can I help you today?"
+    },
+    {
+        "user": "What is my name?",
+        "assistant": "Your name is Nitin."
+    },
+    {
+        "user": "my name is nitin",
+        "assistant": "That's right, Nitin! How can I help you further today?"
+    },
+    {
+        "user": "mera name kya hai",
+        "assistant": "आपका नाम नितिन है।"
+    },
+    {
+        "user": "what is my name",
+        "assistant": "Your name is Nitin."
+    }
+]
